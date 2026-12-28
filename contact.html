@@ -1,0 +1,30 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rezervace a kontakt – naRamzovou</title><meta name="description" content="Obsazenost apartmánu a poptávka rezervace."><link rel="canonical" href="https://naramzovou.cz/contact.html"><link rel="icon" href="logo_64x64.png">
+<meta property="og:title" content="Rezervace a kontakt – naRamzovou"><meta property="og:image" content="https://naramzovou.cz/img/og-image.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="assets/styl.css"></head><body>
+<div class="top"><div class="w"><a href="mailto:naramzovou@gmail.com">✉ naramzovou@gmail.com</a><a href="https://mapy.com/s/dasodegene">📍 Ramzová 345, Ostružná</a><a class="bk" href="https://www.booking.com/hotel/cz/naramzovou.cs.html" target="_blank" rel="noopener">Booking.com</a></div></div>
+<nav class="w"><a class="logo" href="index.html"><img src="assets/images/logo.png" alt="naRamzovou.cz – ubytování v Jeseníkách"></a><a href="index.html">Domů</a><a href="apartman.html">O apartmánu</a><a href="cenik.html">Ceník</a><a href="contact.html" aria-current=page>Obsazenost a kontakt</a></nav>
+<div class="head"><h1>Napište nám</h1></div><main class="w tri"><div><h2>Obsazenost</h2><div class="bar"><button id="p" aria-label="Předchozí měsíc">‹</button><strong id="mes"></strong><button id="n" aria-label="Další měsíc">›</button></div><div id="kal"></div><p class="leg"><span class="v">Volno</span><span class="r">Zamluveno</span><span class="x">Obsazeno</span></p><p id="stav"></p></div><div><h2>Poptávka nebo dotaz</h2><form id="fo">
+<label>Příjezd<input type="date" name="prijezd"></label><label>Odjezd<input type="date" name="odjezd"></label>
+<label>Počet osob<input type="number" name="osob" min="1" ></label><label>Jméno<input name="name" required></label>
+<label>E-mail<input type="email" name="email" required></label><label>Telefon<input type="tel" name="telefon"></label>
+<label class="f">Zpráva<textarea name="message" rows="4" required></textarea></label><div class="f"><button>Odeslat poptávku</button> <span id="odp" role="status"></span></div></form></div></main>
+<footer>© 2026 naRamzovou.cz, všechna práva vyhrazena</footer><script>
+const KEY='';// klíč z web3forms.com
+const $=i=>document.getElementById(i),iso=d=>d.toLocaleDateString('sv'),START='2027-01-02',dnes=iso(new Date());
+let obs=[],m=new Date();m.setDate(1);if(m<new Date(2027,0,1))m=new Date(2027,0,1);
+const min=new Date(Math.max(new Date(2027,0,1),new Date(new Date().getFullYear(),new Date().getMonth(),1)));
+const stav=d=>{const h=obs.filter(([a,b])=>d>=a&&d<b);return h.some(x=>x[2]!='r')&&h.length?'x':h.length?'r':'v'};
+function kal(){$('mes').textContent=m.toLocaleDateString('cs',{month:'long',year:'numeric'});$('p').disabled=m<=min;
+let h=['po','út','st','čt','pá','so','ne'].map(x=>`<i>${x}</i>`).join('')+'<i></i>'.repeat((m.getDay()+6)%7);
+for(let d=new Date(m);d.getMonth()==m.getMonth();d.setDate(d.getDate()+1)){const k=iso(d);
+h+=k<START||k<dnes?'<i></i>':`<span class="${stav(k)}${k==dnes?' dnes':''}">${d.getDate()}</span>`}
+$('kal').innerHTML=h}
+$('p').onclick=()=>{m.setMonth(m.getMonth()-1);kal()};$('n').onclick=()=>{m.setMonth(m.getMonth()+1);kal()};
+fetch('data/obsazenost.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{obs=j;kal()}).catch(()=>{$('stav').textContent='Kalendář se nenačetl, napište nám e-mail.'});
+$('fo').onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),o=$('odp');
+if(d.prijezd&&d.odjezd&&d.odjezd<=d.prijezd)return o.textContent='Odjezd musí být po příjezdu.';
+if(!KEY)return o.textContent='Formulář zatím není aktivní, napište na naramzovou@gmail.com.';
+o.textContent='Odesílám…';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,access_key:KEY,subject:'Zpráva z webu naRamzovou.cz'})});if(!r.ok)throw 0;o.textContent='Odesláno, ozveme se vám.';f.reset()}catch{o.textContent='Odeslání selhalo, napište na naramzovou@gmail.com.'}};
+</script></body></html>

@@ -1,0 +1,10 @@
+1. Nahrajte CELÝ obsah ZIPu do kořene repozitáře na GitHubu, včetně složky .github.
+2. Settings > Pages: větev main, složka / (root). Vlastní doména: naramzovou.cz
+3. Booking: vygenerujte odkaz pro export kalendáře. GitHub: Settings > Secrets and variables > Actions > New secret, název ICAL_URL.
+4. Actions > "Kalendar z Bookingu" > Run workflow.
+5. web3forms.com: vytvořte klíč a vložte ho v contact.html do KEY=''.
+6. Fotky: nahraďte soubory v assets/images vlastními se STEJNÝM názvem (šířka asi 1600 px, do 250 kB).
+7. Ceník zkontrolujte v cenik.html, obsazenost se plní sama.
+
+Google kalendář (později): Nastavení kalendáře > Tajná adresa ve formátu iCal > GitHub secret GOOGLE_ICAL_URL.
+Události zadávejte jako celodenní; se slovem "zamluveno" nebo "rezervace" v názvu budou žluté, ostatní červené.
