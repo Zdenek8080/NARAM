@@ -26,5 +26,10 @@ $('fo').onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromEntr
 if(d.prijezd&&d.odjezd&&d.odjezd<=d.prijezd)return o.textContent='Odjezd musí být po příjezdu.';
 if(!KEY)return o.textContent='Formulář zatím není aktivní, napište na naramzovou@gmail.com.';
 o.textContent='Odesílám…';
-try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,access_key:KEY,subject:'Zpráva z webu naRamzovou.cz'})});if(!r.ok)throw 0;o.textContent='Odesláno, ozveme se vám.';f.reset()}catch{o.textContent='Odeslání selhalo, napište na naramzovou@gmail.com.'}};
+const b=new FormData(f);b.append('access_key',KEY);b.append('subject','Zpráva z webu naRamzovou.cz');
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:b,headers:{Accept:'application/json'}});
+const j=await r.json().catch(()=>({}));
+if(!r.ok||!j.success)throw new Error(j.message||'HTTP '+r.status);
+o.textContent='Odesláno, ozveme se vám.';f.reset()}
+catch(err){o.textContent='Odeslání selhalo ('+err.message+'). Napište na naramzovou@gmail.com.'}};
 </script></body></html>
